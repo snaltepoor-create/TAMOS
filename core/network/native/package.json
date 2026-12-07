@@ -1,0 +1,6 @@
+{
+  "name": "sfera-network-os-storage",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": { "@primno/dpapi": "2.0.1" }
+}

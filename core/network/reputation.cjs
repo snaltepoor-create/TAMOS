@@ -1,0 +1,22 @@
+'use strict';
+const crypto=require('node:crypto'),{olm,validId}=require('./identity.cjs'),{failure}=require('../../public/network-router.js');
+const TTL=3600000,MAX=256;
+const body=r=>JSON.stringify(['sfera-node-observation-v1',r.node,r.user,r.device,r.sequence,r.issued,r.expires,r.ok,r.reason]);
+// Trusted-circle observations, not Sybil resistance or proof of node guilt.
+// One latest vote per pinned node/device. Remote votes can only adjust weight
+// by 25%; they NEVER admit a key, quarantine a route or override local health.
+class Reputation {
+ constructor(peer,nodes){this.peer=peer;this.store=peer.store;this.nodes=new Set(nodes.map(n=>n.id));this.sent=new Map();this.lastSend=0;this.lastClean=0;this.weights=new Map();}
+ trusted(device){const personal=this.store.list('trust:').find(p=>p.device===device);if(personal)return personal.verified&&!personal.blocked?personal:null;
+  for(const g of this.store.list('community:')){const me=g.members.find(m=>m.user===this.store.get('binding')?.user),m=g.members.find(m=>m.device===device);if(me?.status==='active'&&m?.status==='active')return m;}return null;}
+ clean(){if(this.peer.now()-this.lastClean<1000)return;this.lastClean=this.peer.now();for(const r of this.store.entries('reputation:'))if(r.value.expires<=this.peer.now())this.store.remove(r.key);}
+ local(node,ok,reason){if(!this.nodes.has(node)||!this.store.get('binding'))return;const now=this.peer.now(),old=this.store.get('node-local:'+node);if(old&&old.ok===ok&&now-old.issued<30000)return;
+  this.store.transaction(()=>{const sequence=(this.store.get('reputation-sequence')||0)+1;this.store.put('reputation-sequence',sequence);const r={node,user:this.store.get('binding').user,device:this.peer.identity.public().device,sequence,issued:now,expires:now+TTL,ok:!!ok,reason:ok?'local-success':'local-unavailable'};r.signature=this.peer.identity.sign(body(r));this.store.put('node-local:'+node,r);});}
+ receive(e){const r=e?.observation,now=this.peer.now(),p=this.trusted(e?.from);if(!p||e.v!==2||e.kind!=='reputation'||!validId(e.id)||Object.keys(e).some(k=>!['v','kind','id','from','to','observation'].includes(k))||e.to!==this.peer.identity.public().device||!r||Object.keys(r).some(k=>!['node','user','device','sequence','issued','expires','ok','reason','signature'].includes(k))||!this.nodes.has(r.node)||r.user!==p.user||r.device!==p.device||!Number.isSafeInteger(r.sequence)||r.sequence<1||!Number.isSafeInteger(r.issued)||r.issued>now+5000||r.expires!==r.issued+TTL||r.expires<=now||typeof r.ok!=='boolean'||!['local-success','local-unavailable'].includes(r.reason)||JSON.stringify(e).length>1500)throw failure('REPUTATION_REJECTED','Наблюдение не подтверждено');
+  olm({op:'verify',ed:p.ed,signature:r.signature,text:body(r)});
+  return this.store.transaction(()=>{this.clean();const key='reputation:'+r.node+':'+p.device,old=this.store.get(key);if(old&&r.sequence<=old.sequence)throw failure('REPUTATION_REPLAY','Повтор наблюдения');if(!old)this.peer.quota('reputation:',MAX);this.store.put(key,r);this.weights.delete(r.node);return {observation:true};});}
+ factor(node){const cached=this.weights.get(node);if(cached&&cached.until>this.peer.now())return cached.value;this.clean();const rows=this.store.list('reputation:'+node+':').filter(r=>this.trusted(r.device));const value=rows.length?1+.25*rows.reduce((s,r)=>s+(r.ok?1:-1),0)/rows.length:1;this.weights.set(node,{until:this.peer.now()+1000,value});return value;}
+ frames(){const now=this.peer.now();if(now-this.lastSend<1000)return [];this.lastSend=now;const candidates=[...new Map([...this.store.list('trust:'),...this.peer.communities.sessions.peers()].map(p=>[p.device,p])).values()].sort((a,b)=>a.device.localeCompare(b.device)),offset=candidates.length?parseInt(this.peer.identity.public().device.slice(2,10),16)%candidates.length:0,targets=candidates.slice(offset).concat(candidates.slice(0,offset)).slice(0,2).filter(p=>this.trusted(p.device));for(const r of this.store.list('node-local:')){if(r.expires<=now||!this.nodes.has(r.node))continue;for(const p of targets){const k=r.node+':'+p.device;if(this.sent.get(k)===r.sequence)continue;this.sent.set(k,r.sequence);this.lastSend=now;return [{v:2,kind:'reputation',id:crypto.randomUUID(),from:r.device,to:p.device,observation:r}];}}return [];}
+ status(){return [...this.nodes].map(node=>({node,local:this.store.get('node-local:'+node),remoteFactor:this.factor(node),authors:this.store.list('reputation:'+node+':').filter(r=>this.trusted(r.device)).length}));}
+}
+module.exports={Reputation,body,TTL,MAX};

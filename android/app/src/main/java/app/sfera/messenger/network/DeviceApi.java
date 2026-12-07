@@ -1,0 +1,27 @@
+package app.sfera.messenger.network;
+import org.json.*;
+import java.util.*;
+
+final class DeviceApi {
+    final Peer peer;final Map<String,Transfer> transfers=new HashMap<>();
+    static final class Transfer{String kind,data,key;int size;final long expires=System.currentTimeMillis()+300000;Transfer(String kind,String data,String key,int size){this.kind=kind;this.data=data;this.key=key;this.size=size;}}
+    DeviceApi(Peer p){peer=p;}
+    static void validate(JSONObject v)throws Exception{Json.fields(v,"op","user","request","fingerprint","bundle","device","history","id","offset","data","size","key","registry","mode","digest","authorityFingerprint","accountFingerprint","chat","card");if(!Arrays.asList("bootstrap-inspect","bootstrap-confirm","call-check","authority-rotate","authority-inspect","authority-confirm","state","certificate","peer-registry","initialize","request","approve","install","revoke","sync","export-begin","export-part","export-close","import-begin","import-part","import-finish").contains(v.optString("op"))||Json.encode(v).length()>100000)throw new NetworkError("INVALID_ARGUMENT");}
+    Transfer transfer(String id,String kind)throws Exception{Transfer t=transfers.get(id);if(t==null||!t.kind.equals(kind))throw new NetworkError("RECOVERY_REJECTED");return t;}
+    Object execute(JSONObject v)throws Exception{validate(v);transfers.entrySet().removeIf(e->e.getValue().expires<=System.currentTimeMillis());AccountDevices d=new AccountDevices(peer);String op=v.getString("op");
+        if(op.equals("bootstrap-inspect"))return new Discovery(peer).inspect(v.get("card"));if(op.equals("bootstrap-confirm"))return new Discovery(peer).accept(v);
+        if(op.equals("call-check"))return new Authority(peer).callCheck(v);if(op.equals("authority-rotate"))return new Authority(peer).rotate(v.getString("mode"));if(op.equals("authority-inspect"))return new Authority(peer).inspect(v.getJSONObject("registry"));if(op.equals("authority-confirm"))return new Authority(peer).confirm(v.getJSONObject("registry"),v.getString("fingerprint"),v.getString("digest"));if(op.equals("state"))return d.state();if(op.equals("certificate")){JSONObject r=d.own();if(r==null)throw new NetworkError("DEVICE_AUTHORITY_REQUIRED");return r;}if(op.equals("peer-registry")){JSONObject r=v.getJSONObject("registry"),root=peer.store.object("trust:"+r.getString("user"));if(root==null||!root.getString("fingerprint").equals(v.getString("fingerprint")))throw new NetworkError("VERIFICATION_REQUIRED");peer.links.acceptRegistry(r,root);peer.links.publish();return Json.obj("accepted",true,"user",root.get("user"));}if(op.equals("initialize")){d.initialize();return d.state();}
+        if(op.equals("request")){JSONObject b=peer.store.object("binding");if(b!=null&&v.has("user")&&!b.getString("user").equals(v.getString("user")))throw new NetworkError("ACCOUNT_MISMATCH");return d.request(v.optString("user",null));}
+        if(op.equals("approve")){JSONObject result=d.approve(v.getJSONObject("request"),v.getString("fingerprint"));peer.links.publish();return result;}
+        if(op.equals("install")){JSONObject result=d.install(v.getJSONObject("bundle"),v.getString("fingerprint"),v.optString("authorityFingerprint",null));peer.store.put("account-sync-needed",true);peer.links.publish();return result;}
+        if(op.equals("revoke")){d.revoke(v.getString("device"));peer.links.publish();return d.state();}
+        if(op.equals("sync"))return peer.accountDelivery.sync(v.getString("device"));
+        if(op.equals("export-begin")){if(transfers.size()>=2)throw new NetworkError("BUSY",true);JSONObject value=d.backup(v.optBoolean("history"));String id=UUID.randomUUID().toString(),data=value.getString("archive");transfers.put(id,new Transfer("export",data,null,data.length()));return Json.obj("id",id,"size",data.length(),"key",value.get("key"),"includesHistory",value.get("includesHistory"));}
+        if(op.equals("export-part")){Transfer t=transfer(v.getString("id"),"export");int offset=v.getInt("offset");if(offset<0||offset>t.size)throw new NetworkError("RECOVERY_REJECTED");return Json.obj("data",t.data.substring(offset,Math.min(t.size,offset+65536)),"done",offset+65536>=t.size);}
+        if(op.equals("export-close")){transfers.remove(v.getString("id"));return Json.obj("closed",true);}
+        if(op.equals("import-begin")){if(peer.store.has("binding")||d.own()!=null)throw new NetworkError("RECOVERY_NONEMPTY");int size=v.getInt("size");String key=v.getString("key");if(transfers.size()>=2||size<40||size>12*1024*1024||!key.matches("[a-f0-9]{64}"))throw new NetworkError("RECOVERY_REJECTED");String id=UUID.randomUUID().toString();transfers.put(id,new Transfer("import","",key,size));return Json.obj("id",id);}
+        if(op.equals("import-part")){Transfer t=transfer(v.getString("id"),"import");String data=v.getString("data");if(v.getInt("offset")!=t.data.length()||data.isEmpty()||data.length()>65536||!data.matches("[A-Za-z0-9+/=]+")||t.data.length()+data.length()>t.size)throw new NetworkError("RECOVERY_REJECTED");t.data+=data;return Json.obj("received",t.data.length());}
+        if(op.equals("import-finish")){String id=v.getString("id");Transfer t=transfer(id,"import");try{if(t.data.length()!=t.size)throw new NetworkError("RECOVERY_REJECTED");Object result=d.recover(Json.obj("v",1,"archive",t.data,"key",t.key));peer.links.publish();return result;}finally{transfers.remove(id);}}
+        throw new NetworkError("INVALID_ARGUMENT");
+    }
+}

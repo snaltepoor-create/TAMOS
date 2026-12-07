@@ -1,0 +1,14 @@
+TAMOS
+
+Required Notice: Copyright (c) the TAMOS project copyright holders.
+
+The TAMOS project code in this distribution is licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.
+The license applies to code that the TAMOS project copyright holders have the right to license.
+
+Third-party components retain their own licenses and copyright notices.
+See public/fonts/LICENSE.txt, public/vendor/leaflet/LICENSE,
+android/app/src/main/licenses/, and core/network/olm/THIRD-PARTY-NOTICES.txt.
+public/vendor/leaflet/leaflet.js is the readable distribution of Leaflet 1.9.4.
+Source: https://github.com/Leaflet/Leaflet/tree/v1.9.4
+The bundled mapping library, fonts and other third-party assets are subject
+to their respective notices. The project license grants no trademark rights. Previously granted licenses for earlier copies remain in effect.

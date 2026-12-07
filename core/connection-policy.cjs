@@ -1,0 +1,8 @@
+// JavaScript, core/connection-policy.cjs, legacy origins remain storage scopes; network requests use the exact authorized IP.
+'use strict';
+const net=require('node:net');
+const endpoint='https://178.255.127.35';
+const legacy=new Set(['https://zerpro.online','https://sfera-178-255-127-35.sslip.io']);
+function target(value,enabled=true){const url=new URL(value);if(!enabled)return url.href;if(legacy.has(url.origin.replace(/^ws/,'http'))){const next=new URL(endpoint);url.hostname=next.hostname;url.port=next.port;}if(!net.isIP(url.hostname.replace(/^\[|\]$/g,''))||!['https:','wss:'].includes(url.protocol))throw Error('TAMOS: подключение допускается только по защищённому IP');return url.href;}
+function install(){if(global.__tamosIpOnly)return;global.__tamosIpOnly=true;const original=global.fetch;global.fetch=(input,options={})=>{try{const url=target(input instanceof Request?input.url:input),headers=new Headers(options.headers||(input instanceof Request?input.headers:undefined)),installation=require('./installation-id.cjs').current();if(new URL(url).origin===endpoint&&/^[a-f0-9]{64}$/.test(installation))headers.set('X-Tamos-Device',installation);return original(input instanceof Request?new Request(url,input):url,{...options,headers,redirect:'manual'});}catch(error){return Promise.reject(error);}};const Ws=require('ws');class IpWebSocket extends Ws{constructor(url,...args){super(target(url),...args);}}for(const name of ['WebSocketServer','Server','createWebSocketStream','Receiver','Sender'])IpWebSocket[name]=Ws[name];IpWebSocket.WebSocket=IpWebSocket;require.cache[require.resolve('ws')].exports=IpWebSocket;}
+module.exports={endpoint,legacy,target,install};

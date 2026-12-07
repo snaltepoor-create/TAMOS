@@ -1,0 +1,8 @@
+package app.sfera.messenger.network;
+import org.json.*;
+final class AccountBinding {
+ final Peer peer;final ProtocolStore store;final String origin;
+ AccountBinding(Peer p,String o){peer=p;store=p.store;origin=o;}
+ JSONObject state(JSONObject account)throws Exception{JSONObject saved=store.object("account-binding");if(saved==null)return null;JSONObject me=peer.publicIdentity(),b=store.object("binding");if(!origin.equals(saved.getString("origin"))||!me.getString("device").equals(saved.getString("device"))||!me.getString("fingerprint").equals(saved.getString("fingerprint"))||b==null||!b.getString("user").equals(saved.getJSONObject("user").getString("id"))||account!=null&&!account.getString("userId").equals(saved.getJSONObject("user").getString("id")))throw new NetworkError("ACCOUNT_MISMATCH");return saved;}
+ JSONObject commit(JSONObject account,JSONObject user)throws Exception{if(account==null||!Json.id(user.opt("id"))||!account.getString("userId").equals(user.getString("id"))||store.object("local-profile")!=null)throw new NetworkError("ACCOUNT_MISMATCH");JSONObject old=state(account);if(old!=null)return old;return store.transaction(()->{peer.bind(user.getString("id"),user.optString("name",user.optString("username")));JSONObject me=peer.publicIdentity(),value=Json.obj("version",1,"origin",origin,"user",Json.obj("id",user.get("id"),"name",user.optString("name",user.optString("username")),"username",user.optString("username")),"device",me.get("device"),"fingerprint",me.get("fingerprint"),"verifiedAt",System.currentTimeMillis(),"verification","authenticated-central-session");store.put("account-binding",value);return value;});}
+}

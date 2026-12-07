@@ -1,0 +1,2 @@
+CREATE TABLE favorite_contacts(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,contact_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,created INTEGER NOT NULL,PRIMARY KEY(user_id,contact_id));
+CREATE TABLE contact_notes(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,contact_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,note TEXT NOT NULL DEFAULT '',PRIMARY KEY(user_id,contact_id));

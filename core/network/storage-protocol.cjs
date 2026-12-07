@@ -1,0 +1,12 @@
+'use strict';
+const crypto=require('node:crypto');
+const {hash}=require('./identity.cjs');
+const TTL=7*86400000;
+const wire=e=>({v:e.v,sid:e.sid,from:e.from,to:e.to,id:e.id,kind:e.kind,body:{body:e.body?.body,type:e.body?.type}});
+const digest=e=>hash(wire(e));
+const grantText=(node,g)=>JSON.stringify(['sfera-storage-grant-v1',node,g.owner,g.peer,g.sid,g.expires]);
+const putText=(node,p)=>JSON.stringify(['sfera-storage-put-v1',node,digest(p.envelope),p.created,p.expires]);
+const commitText=(node,p)=>JSON.stringify(['sfera-storage-commit-v1',node,digest(p.envelope),p.textDigest,p.expires]);
+const receiptText=r=>JSON.stringify(['sfera-storage-receipt-v1',r.node,r.from,r.to,r.sid,r.id,r.kind,r.digest,r.created,r.expires]);
+const verifyDevice=(ed,text,signature)=>{try{const key=crypto.createPublicKey({key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),Buffer.from(ed,'base64')]),format:'der',type:'spki'});return crypto.verify(null,Buffer.from(text),key,Buffer.from(signature,'base64'));}catch{return false;}};
+module.exports={TTL,wire,digest,grantText,putText,commitText,receiptText,verifyDevice};

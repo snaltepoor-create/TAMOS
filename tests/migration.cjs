@@ -1,0 +1,23 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');const path=require('node:path');
+const {DatabaseSync}=require('node:sqlite');const {migrate}=require('../core/migrate.cjs');
+test('upgrade v1 schema without losing existing accounts, messages and sessions',()=>{
+  const db=new DatabaseSync(':memory:');db.exec(fs.readFileSync(path.join(__dirname,'../migrations/001_initial.sql'),'utf8'));
+  db.prepare('INSERT INTO users(id,username,name,password,created) VALUES(?,?,?,?,?)').run('user','legacy','Legacy','fixture',1);
+  db.prepare('INSERT INTO chats VALUES(?,?,?,?,?)').run('chat','saved','Saved','user',1);db.prepare('INSERT INTO members(chat_id,user_id,last_read) VALUES(?,?,?)').run('chat','user',99);
+  db.prepare('INSERT INTO messages(id,chat_id,sender,text,created) VALUES(?,?,?,?,?)').run('message','chat','user','Preserve me',2);
+  db.prepare('INSERT INTO sessions VALUES(?,?,?)').run('hash','user',Date.now()+100000);
+  migrate(db);
+  migrate(db);
+  const migrations = fs.readdirSync(path.join(__dirname, '../migrations')).filter(file => /^\d+.*\.sql$/.test(file)).sort();
+  assert.deepEqual(db.prepare('SELECT version FROM schema_migrations ORDER BY version').all().map(row => row.version), migrations);
+  assert.equal(db.prepare('SELECT text FROM messages').get().text, 'Preserve me');
+  assert.ok(db.prepare('SELECT session_id FROM sessions').get().session_id);
+  assert.equal(db.prepare('SELECT read_seq FROM members').get().read_seq, 1);
+  assert.deepEqual(db.prepare("SELECT name FROM pragma_index_info('members_user_chat') ORDER BY seqno").all().map(row => row.name), ['user_id', 'chat_id']);
+  assert.deepEqual(db.prepare("SELECT name FROM pragma_index_info('sessions_expiry')").all().map(row => row.name), ['expires']);
+  const action=db.prepare('INSERT INTO support_admin_actions VALUES(?,?,?,?,?)');action.run('user','request','hash','{}',1);assert.throws(()=>action.run('user','request','hash','{}',1),/UNIQUE/);
+  assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');db.close();
+});

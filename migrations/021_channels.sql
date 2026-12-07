@@ -1,0 +1,15 @@
+-- SQL, 021_channels.sql, additive channel administration, private inquiries, stories, views and broadcast sessions.
+CREATE TABLE channel_settings(chat_id TEXT PRIMARY KEY REFERENCES chats(id),discussion_id TEXT REFERENCES chats(id),direct_enabled INTEGER NOT NULL DEFAULT 0,accent TEXT NOT NULL DEFAULT 'lavender',background TEXT NOT NULL DEFAULT 'plain',translate_enabled INTEGER NOT NULL DEFAULT 0,source_language TEXT NOT NULL DEFAULT 'ru');
+CREATE TABLE channel_audit(id INTEGER PRIMARY KEY AUTOINCREMENT,chat_id TEXT NOT NULL REFERENCES chats(id),actor TEXT NOT NULL REFERENCES users(id),action TEXT NOT NULL,target TEXT,details TEXT NOT NULL DEFAULT '{}',created INTEGER NOT NULL);
+CREATE INDEX channel_audit_chat ON channel_audit(chat_id,id);
+CREATE TABLE channel_subscription_events(id INTEGER PRIMARY KEY AUTOINCREMENT,chat_id TEXT NOT NULL REFERENCES chats(id),user_id TEXT NOT NULL REFERENCES users(id),action TEXT NOT NULL CHECK(action IN ('join','leave')),created INTEGER NOT NULL);
+CREATE TABLE channel_post_views(message_id TEXT NOT NULL REFERENCES messages(id),user_id TEXT NOT NULL REFERENCES users(id),created INTEGER NOT NULL,PRIMARY KEY(message_id,user_id));
+CREATE TABLE channel_threads(id TEXT PRIMARY KEY,chat_id TEXT NOT NULL REFERENCES chats(id),user_id TEXT NOT NULL REFERENCES users(id),closed INTEGER NOT NULL DEFAULT 0,created INTEGER NOT NULL,updated INTEGER NOT NULL,UNIQUE(chat_id,user_id));
+CREATE TABLE channel_thread_messages(id TEXT PRIMARY KEY,thread_id TEXT NOT NULL REFERENCES channel_threads(id),sender TEXT NOT NULL REFERENCES users(id),from_channel INTEGER NOT NULL DEFAULT 0,text TEXT NOT NULL,attachment TEXT,created INTEGER NOT NULL,client_id TEXT NOT NULL,UNIQUE(thread_id,sender,client_id));
+CREATE TABLE channel_thread_reads(thread_id TEXT NOT NULL REFERENCES channel_threads(id),user_id TEXT NOT NULL REFERENCES users(id),seq INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(thread_id,user_id));
+CREATE TABLE channel_stories(id TEXT PRIMARY KEY,chat_id TEXT NOT NULL REFERENCES chats(id),author TEXT NOT NULL REFERENCES users(id),attachment TEXT NOT NULL,caption TEXT NOT NULL DEFAULT '',created INTEGER NOT NULL,expires INTEGER NOT NULL,deleted INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE channel_story_views(story_id TEXT NOT NULL REFERENCES channel_stories(id),user_id TEXT NOT NULL REFERENCES users(id),created INTEGER NOT NULL,PRIMARY KEY(story_id,user_id));
+CREATE TABLE channel_comments(post_id TEXT PRIMARY KEY REFERENCES messages(id),discussion_id TEXT NOT NULL REFERENCES chats(id),root_id TEXT NOT NULL REFERENCES messages(id));
+CREATE TABLE channel_broadcasts(id TEXT PRIMARY KEY,chat_id TEXT NOT NULL REFERENCES chats(id),host TEXT NOT NULL REFERENCES users(id),session_hash TEXT NOT NULL,created INTEGER NOT NULL,expires INTEGER NOT NULL,ended INTEGER NOT NULL DEFAULT 0);
+CREATE UNIQUE INDEX channel_broadcast_active ON channel_broadcasts(chat_id) WHERE ended=0;
+CREATE TABLE channel_broadcast_viewers(room_id TEXT NOT NULL REFERENCES channel_broadcasts(id),user_id TEXT NOT NULL REFERENCES users(id),session_hash TEXT NOT NULL,seen INTEGER NOT NULL,PRIMARY KEY(room_id,user_id));

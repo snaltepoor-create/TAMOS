@@ -1,0 +1,7 @@
+/* CSS, public/locales.css, language direction and readable user content. */
+html[dir="rtl"] .ui-row,html[dir="rtl"] .ui-field,html[dir="rtl"] .ui-group,html[dir="rtl"] .settings-header,html[dir="rtl"] .conversation-header{text-align:start}
+html[dir="rtl"] [data-icon="back"] svg{transform:scaleX(-1)}
+html[dir="rtl"] .ui-hint,html[dir="rtl"] .ui-description,html[dir="rtl"] .message-text{unicode-bidi:plaintext}
+input[autocomplete="username"],input[type="url"],input[type="email"],.media-editor-timeline,.music-progress,.video-progress,.media-time{direction:ltr}
+.message-text,.message-caption,.shared-contact-name,.shared-location-title{unicode-bidi:plaintext}
+.sfera-username{direction:ltr;unicode-bidi:isolate}html[dir="rtl"] .sfera-username{text-align:right}

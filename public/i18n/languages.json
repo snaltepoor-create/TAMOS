@@ -1,0 +1,92 @@
+[
+  {
+    "code": "ru",
+    "name": "Русский",
+    "rtl": false
+  },
+  {
+    "code": "en",
+    "name": "English",
+    "rtl": false
+  },
+  {
+    "code": "de",
+    "name": "Deutsch",
+    "rtl": false
+  },
+  {
+    "code": "fr",
+    "name": "Français",
+    "rtl": false
+  },
+  {
+    "code": "es",
+    "name": "Español",
+    "rtl": false
+  },
+  {
+    "code": "it",
+    "name": "Italiano",
+    "rtl": false
+  },
+  {
+    "code": "pt",
+    "name": "Português",
+    "rtl": false
+  },
+  {
+    "code": "tr",
+    "name": "Türkçe",
+    "rtl": false
+  },
+  {
+    "code": "pl",
+    "name": "Polski",
+    "rtl": false
+  },
+  {
+    "code": "uk",
+    "name": "Українська",
+    "rtl": false
+  },
+  {
+    "code": "kk",
+    "name": "Қазақша",
+    "rtl": false
+  },
+  {
+    "code": "uz",
+    "name": "O‘zbekcha",
+    "rtl": false
+  },
+  {
+    "code": "zh",
+    "name": "中文",
+    "rtl": false
+  },
+  {
+    "code": "ja",
+    "name": "日本語",
+    "rtl": false
+  },
+  {
+    "code": "ko",
+    "name": "한국어",
+    "rtl": false
+  },
+  {
+    "code": "ar",
+    "name": "العربية",
+    "rtl": true
+  },
+  {
+    "code": "fa",
+    "name": "فارسی",
+    "rtl": true
+  },
+  {
+    "code": "hi",
+    "name": "हिन्दी",
+    "rtl": false
+  }
+]

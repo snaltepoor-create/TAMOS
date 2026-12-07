@@ -1,0 +1,8 @@
+CREATE TABLE chat_drafts (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+  text TEXT NOT NULL DEFAULT '',
+  revision INTEGER NOT NULL DEFAULT 1,
+  updated INTEGER NOT NULL,
+  PRIMARY KEY(user_id, chat_id)
+);

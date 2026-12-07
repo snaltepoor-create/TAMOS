@@ -1,0 +1,25 @@
+'use strict';
+function attachProfiles({q,one,run,json,fail,publicUser,presentMessage,member,limited,privacyAllowed,historySQL=()=>'1'}){
+ function route(req,res,url,user,b){
+  if(url.pathname==='/api/favorites'){
+   if(req.method==='GET'){json(res,q('SELECT u.* FROM favorite_contacts f JOIN users u ON u.id=f.contact_id WHERE f.user_id=? ORDER BY f.created',user.id).map(u=>publicUser(u,user.id)));return true;}
+   if(!['POST','DELETE'].includes(req.method))fail(405,'Метод не поддерживается');const id=req.method==='DELETE'?url.searchParams.get('id'):b.id;if(!one('SELECT id FROM users WHERE id=?',id)||id===user.id)fail(404,'Контакт не найден');if(req.method==='POST'){if(one('SELECT count(*) n FROM favorite_contacts WHERE user_id=?',user.id).n>=30)fail(400,'В быстрых контактах не больше 30 человек');run('INSERT OR IGNORE INTO favorite_contacts VALUES(?,?,?)',user.id,id,Date.now());}else run('DELETE FROM favorite_contacts WHERE user_id=? AND contact_id=?',user.id,id);json(res,{ok:true});return true;
+  }
+  const note=url.pathname.match(/^\/api\/users\/([\w-]+)\/note$/);if(note){if(!one('SELECT id FROM users WHERE id=?',note[1]))fail(404,'Контакт не найден');if(req.method==='GET'){json(res,{note:one('SELECT note FROM contact_notes WHERE user_id=? AND contact_id=?',user.id,note[1])?.note||''});return true;}if(req.method!=='PUT'||typeof b.note!=='string'||b.note.length>1000)fail(400,'Заметка — до 1000 символов');run('INSERT INTO contact_notes VALUES(?,?,?) ON CONFLICT(user_id,contact_id) DO UPDATE SET note=excluded.note',user.id,note[1],b.note);json(res,{ok:true});return true;}
+  const match=url.pathname.match(/^\/api\/users\/([\w-]+)(?:\/(materials|report))?$/);if(!match)return false;
+  const uid=match[1],target=one('SELECT * FROM users WHERE id=?',uid);if(!target)fail(404,'Пользователь не найден');
+  if(match[2]==='report'&&req.method==='POST'){if(uid===user.id)fail(400,'Нельзя пожаловаться на себя');limited('report:'+user.id,5,3600000);if(typeof b.reason!=='string'||!b.reason.trim()||b.reason.length>1000)fail(400,'Опишите причину, до 1000 символов');run('INSERT INTO user_reports(reporter,target,reason,created) VALUES(?,?,?,?)',user.id,uid,b.reason.trim(),Date.now());json(res,{ok:true});return true;}
+  if(req.method!=='GET')fail(405,'Метод не поддерживается');
+  if(!match[2]){json(res,{...publicUser(target,user.id),presenceVisible:privacyAllowed(uid,user.id,'presence'),self:uid===user.id,contact:!!one('SELECT 1 FROM contacts WHERE user_id=? AND contact_id=?',user.id,uid),blocked:!!one('SELECT 1 FROM blocks WHERE user_id=? AND blocked_id=?',user.id,uid),groups:q("SELECT c.id,c.title FROM chats c JOIN members a ON a.chat_id=c.id AND a.user_id=? JOIN members b ON b.chat_id=c.id AND b.user_id=? WHERE c.kind='group' AND NOT EXISTS(SELECT 1 FROM group_settings gs WHERE gs.chat_id=c.id AND gs.deleted_at>0) ORDER BY c.title",user.id,uid)});return true;}
+  const category=url.searchParams.get('category')||'media',before=Number(url.searchParams.get('before')||Number.MAX_SAFE_INTEGER);
+  if(!['media','files','links','music','voice'].includes(category)||!Number.isSafeInteger(before)||before<1)fail(400,'Неверный фильтр');
+  const mime="COALESCE(json_extract(m.attachment,'$.mime'),'')",doc="COALESCE(json_extract(m.attachment,'$.presentation'),'')='document'",voice="(COALESCE(json_extract(m.attachment,'$.voice'),0)=1 OR ("+mime+" LIKE 'audio/webm%' AND COALESCE(json_extract(m.attachment,'$.name'),'') LIKE 'Голосовое%'))";
+  const filters={media:`COALESCE(json_extract(m.attachment,'$.sticker'),0)=0 AND NOT (${doc}) AND (${mime} LIKE 'image/%' OR ${mime} LIKE 'video/%')`,files:`m.attachment IS NOT NULL AND (${doc} OR (${mime} NOT LIKE 'image/%' AND ${mime} NOT LIKE 'video/%' AND ${mime} NOT LIKE 'audio/%'))`,links:"(instr(m.text,'https://')>0 OR instr(m.text,'http://')>0)",music:`NOT (${doc}) AND ${mime} LIKE 'audio/%' AND NOT ${voice}`,voice:`NOT (${doc}) AND ${voice}`};const filter=filters[category];
+  const count=one(`SELECT count(*) n FROM messages m JOIN members a ON a.chat_id=m.chat_id AND a.user_id=? JOIN members b ON b.chat_id=m.chat_id AND b.user_id=? WHERE ${historySQL('m','a.user_id')} AND m.deleted=0 AND m.scheduled=0 AND (${filter})`,user.id,uid).n;
+  const rows=q(`SELECT m.* FROM messages m JOIN members a ON a.chat_id=m.chat_id AND a.user_id=? JOIN members b ON b.chat_id=m.chat_id AND b.user_id=? WHERE ${historySQL('m','a.user_id')} AND m.deleted=0 AND m.scheduled=0 AND m.seq<? AND (${filter}) ORDER BY m.seq DESC LIMIT 41`,user.id,uid,before);
+  const counts=Object.fromEntries(Object.entries(filters).map(([key,condition])=>[key,one(`SELECT count(*) n FROM messages m JOIN members a ON a.chat_id=m.chat_id AND a.user_id=? JOIN members b ON b.chat_id=m.chat_id AND b.user_id=? WHERE ${historySQL('m','a.user_id')} AND m.deleted=0 AND m.scheduled=0 AND (${condition})`,user.id,uid).n]));
+  json(res,{counts,count,messages:rows.slice(0,40).map(m=>presentMessage(m,user.id)),next:rows.length>40?rows[39].seq:null});return true;
+ }
+ return {route};
+}
+module.exports={attachProfiles};

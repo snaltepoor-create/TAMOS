@@ -1,0 +1,64 @@
+plugins { id 'com.android.application' }
+
+android {
+ namespace 'app.sfera.messenger'
+ compileSdk 36
+ buildToolsVersion '36.0.0'
+ ndkVersion '28.2.13676358'
+ packaging { jniLibs { useLegacyPackaging = true } }
+ buildFeatures { buildConfig true }
+ defaultConfig {
+  applicationId 'app.tamos.messenger'
+  minSdk 28
+  targetSdk 35
+  versionCode 280
+  versionName '1.15.16'
+  ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64' }
+  resValue 'string', 'app_name', 'TAMOS'
+  buildConfigField 'boolean', 'IP_ONLY', 'true'
+  buildConfigField 'boolean', 'P2P_ACCOUNT_MODES', 'true'
+  buildConfigField 'boolean', 'P2P_INTERNET_ONLY', 'false'
+  buildConfigField 'String', 'P2P_TEST_CENTRAL', '"https://2.27.106.110"'
+ }
+ flavorDimensions += 'distribution'
+ productFlavors { fdroid { dimension 'distribution' } }
+ buildTypes { debug { applicationIdSuffix '.fdroiddebug' } }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+ sourceSets.main.jniLibs.srcDir 'build/network-jni'
+ sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/tamos-assets')
+ sourceSets.fdroid.java.srcDir 'src/ipOnly/java'
+}
+
+dependencies {
+ implementation 'androidx.webkit:webkit:1.15.0'
+ implementation 'org.java-websocket:Java-WebSocket:1.6.0'
+ implementation 'org.slf4j:slf4j-nop:2.0.6'
+ implementation 'androidx.media3:media3-exoplayer:1.10.1'
+ implementation 'androidx.media3:media3-session:1.10.1'
+ testImplementation 'junit:junit:4.13.2'
+ testImplementation 'com.vaadin.external.google:android-json:0.0.20131108.vaadin1'
+}
+
+tasks.register('syncWeb', Sync) {
+ from '../web-overrides'
+ from('../../public') {
+  exclude 'updates.js', 'release-key.js', 'release-key.json', 'tamos-vpn.js'
+ }
+ into layout.buildDirectory.dir('generated/tamos-assets/web')
+ duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.register('nativeOlm', Exec) {
+ workingDir '../..'
+ def python = providers.environmentVariable('TAMOS_PYTHON').orElse(
+     System.getProperty('os.name').toLowerCase().contains('windows') ? 'python' : 'python3')
+ commandLine python.get(), 'scripts/build-network-android.py'
+}
+
+tasks.register('syncTamosLicense', Sync) {
+ from '../../LICENSE', '../../NOTICE'
+ into layout.buildDirectory.dir('generated/tamos-assets/licenses')
+}
+
+preBuild.dependsOn syncWeb, syncTamosLicense, nativeOlm
+dependencyLocking { lockAllConfigurations() }

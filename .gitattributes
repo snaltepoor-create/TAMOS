@@ -1,0 +1,6 @@
+public/** -text
+android/web-overrides/** -text
+*.png binary
+*.ttf binary
+*.crt binary
+*.pem -text

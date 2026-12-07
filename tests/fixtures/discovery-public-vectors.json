@@ -1,0 +1,371 @@
+[
+  {
+    "label": "planned authority",
+    "card": {
+      "v": 4,
+      "protocol": "sfera-account-discovery-v1",
+      "purpose": "discovery",
+      "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+      "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+      "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+      "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+      "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+      "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+      "name": "Владелец / 👋",
+      "registry": {
+        "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+        "anchor": {
+          "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+          "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+          "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+          "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+          "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843"
+        },
+        "version": 1794571585051,
+        "parent": "177485a206961a903eea44d5219ad51505868f34a1cca6b856ae63f6413db07b",
+        "devices": [
+          {
+            "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+            "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+            "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+            "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "status": "active"
+          },
+          {
+            "identity": "u-234776bf-327a-485a-a8fc-a677d3577f12",
+            "device": "d-f6a136511cb707cf1a8fd38c4730f6e2f19b3e1e2c54c7e7731e680cf57783a4",
+            "ed": "RtFug6r/ilgYRaN902ao62VrCnviaKR2T/cNs9vHUQg",
+            "curve": "qZbJpiXZ5V1DJApXLdBsEGDcI9KXhRXzFhAIjmymEnw",
+            "fingerprint": "f6a136511cb707cf1a8fd38c4730f6e2f19b3e1e2c54c7e7731e680cf57783a4",
+            "status": "active"
+          }
+        ],
+        "authority": [
+          {
+            "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "anchor": {
+              "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+              "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+              "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+              "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+              "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843"
+            },
+            "epoch": 1,
+            "parent": "",
+            "oldEd": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+            "ed": "6CshDW9Z/m+tHHQOVk5Bn/qGIhQLQJd7p+3GmMVj5pA",
+            "mode": "planned",
+            "version": 1794571585051,
+            "previousVersion": 1794571585008,
+            "registryParent": "177485a206961a903eea44d5219ad51505868f34a1cca6b856ae63f6413db07b",
+            "devicesHash": "f345873a626c53d3c0b303d63a79c81d9b486c3892f9d48a84c972c08655f8be",
+            "oldSignature": "p9NGTvU6YKNDBl6yiVtbCTUHsVDQnskipd2fPosqGnJCw9xlLaZJw+9WEaION0p9vWUZWGDswD6JEEBK7DOsAQ",
+            "signature": "DKwffc5l7+yqa2jpe9KOlAmsK+WabS9KQlw7MSc+1wA7im9cTai2+nrwGeESF0xu2TpiKMUzs88OnnwgSzZiBA"
+          }
+        ],
+        "signature": "FkRs5T5k1igbIgGCMMt2NegJWCtY9kBBi2rnrlkpr5hmHr3nvIFH9o5CH4HX8v0f8lTglFdBBKqvQYjZMKtsCA"
+      },
+      "epoch": 1,
+      "head": "df85431d05855129c6e28a60a269a45e41a04449dbbc8ae59362babccc1b858d",
+      "authorityFingerprint": "39ef03de843c88ff87782746f977ce1eb4cc0bc9a730a06cf0d8fbcd4f6ee098",
+      "nonce": "5be68aa2-cfd5-4b74-8360-176c9b1a1ede",
+      "issued": 1794571585070,
+      "expires": 1794657985070,
+      "invitation": null,
+      "digest": "f2de50e74f240155d64ae269cc613f3eecc379495eec27e586811b8e765a589b",
+      "endorsement": "KwNzyGZ5VQYQRt31p0/vNpn7EuAk8vi8BQ4ymnYGC1HtFMuf+xg3uIJiPLvmzXB1sX/JzdnAv5i/dFcUb0TABg",
+      "signature": "7MsV66VfJe+Oa/W0LdNyDCrVSevGHkFhSPvtGoOTHDdxPLsWjmJMBdkl1tkOFnzITjbI1X/AXggU8t9F6g45Bw"
+    },
+    "canonical": "[\"sfera-account-discovery-v1\",4,\"sfera-account-discovery-v1\",\"discovery\",\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\",\"Владелец / 👋\",[\"u-813fb52d-2a89-4818-8be2-301d5cd81589\",\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\",\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\",\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\"],\"e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\",\"[\\\"sfera-account-devices-v1\\\",\\\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\"],1794571585051,\\\"177485a206961a903eea44d5219ad51505868f34a1cca6b856ae63f6413db07b\\\",[[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\",\\\"active\\\"],[\\\"u-234776bf-327a-485a-a8fc-a677d3577f12\\\",\\\"d-f6a136511cb707cf1a8fd38c4730f6e2f19b3e1e2c54c7e7731e680cf57783a4\\\",\\\"RtFug6r/ilgYRaN902ao62VrCnviaKR2T/cNs9vHUQg\\\",\\\"qZbJpiXZ5V1DJApXLdBsEGDcI9KXhRXzFhAIjmymEnw\\\",\\\"active\\\"]],[[\\\"sfera-authority-v1\\\",\\\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\"],1,\\\"\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"6CshDW9Z/m+tHHQOVk5Bn/qGIhQLQJd7p+3GmMVj5pA\\\",\\\"planned\\\",1794571585051,1794571585008,\\\"177485a206961a903eea44d5219ad51505868f34a1cca6b856ae63f6413db07b\\\",\\\"f345873a626c53d3c0b303d63a79c81d9b486c3892f9d48a84c972c08655f8be\\\",\\\"p9NGTvU6YKNDBl6yiVtbCTUHsVDQnskipd2fPosqGnJCw9xlLaZJw+9WEaION0p9vWUZWGDswD6JEEBK7DOsAQ\\\",\\\"DKwffc5l7+yqa2jpe9KOlAmsK+WabS9KQlw7MSc+1wA7im9cTai2+nrwGeESF0xu2TpiKMUzs88OnnwgSzZiBA\\\"]]]\",\"FkRs5T5k1igbIgGCMMt2NegJWCtY9kBBi2rnrlkpr5hmHr3nvIFH9o5CH4HX8v0f8lTglFdBBKqvQYjZMKtsCA\",1,\"df85431d05855129c6e28a60a269a45e41a04449dbbc8ae59362babccc1b858d\",\"39ef03de843c88ff87782746f977ce1eb4cc0bc9a730a06cf0d8fbcd4f6ee098\",\"5be68aa2-cfd5-4b74-8360-176c9b1a1ede\",1794571585070,1794657985070,null,null]",
+    "digest": "f2de50e74f240155d64ae269cc613f3eecc379495eec27e586811b8e765a589b",
+    "ownerText": "[\"sfera-account-discovery-owner-v1\",\"f2de50e74f240155d64ae269cc613f3eecc379495eec27e586811b8e765a589b\"]",
+    "deviceText": "[\"sfera-account-discovery-device-v1\",\"f2de50e74f240155d64ae269cc613f3eecc379495eec27e586811b8e765a589b\"]"
+  },
+  {
+    "label": "recovered planned owner",
+    "card": {
+      "v": 4,
+      "protocol": "sfera-account-discovery-v1",
+      "purpose": "discovery",
+      "identity": "u-a9b5c3e1-d7fc-42fd-853c-681a307b022b",
+      "device": "d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+      "ed": "QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k",
+      "curve": "o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g",
+      "fingerprint": "6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+      "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+      "name": "Владелец / 👋",
+      "registry": {
+        "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+        "anchor": {
+          "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+          "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+          "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+          "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+          "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843"
+        },
+        "version": 1794571585077,
+        "parent": "9523344ae1de54975d3a13c4d9e4dc35b248f446fab1ed3c4dc609dde3977fda",
+        "devices": [
+          {
+            "identity": "u-a9b5c3e1-d7fc-42fd-853c-681a307b022b",
+            "device": "d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+            "ed": "QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k",
+            "curve": "o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g",
+            "fingerprint": "6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+            "status": "active"
+          },
+          {
+            "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+            "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+            "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+            "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "status": "revoked"
+          }
+        ],
+        "authority": [
+          {
+            "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "anchor": {
+              "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+              "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+              "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+              "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+              "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843"
+            },
+            "epoch": 1,
+            "parent": "",
+            "oldEd": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+            "ed": "6CshDW9Z/m+tHHQOVk5Bn/qGIhQLQJd7p+3GmMVj5pA",
+            "mode": "planned",
+            "version": 1794571585051,
+            "previousVersion": 1794571585008,
+            "registryParent": "177485a206961a903eea44d5219ad51505868f34a1cca6b856ae63f6413db07b",
+            "devicesHash": "f345873a626c53d3c0b303d63a79c81d9b486c3892f9d48a84c972c08655f8be",
+            "oldSignature": "p9NGTvU6YKNDBl6yiVtbCTUHsVDQnskipd2fPosqGnJCw9xlLaZJw+9WEaION0p9vWUZWGDswD6JEEBK7DOsAQ",
+            "signature": "DKwffc5l7+yqa2jpe9KOlAmsK+WabS9KQlw7MSc+1wA7im9cTai2+nrwGeESF0xu2TpiKMUzs88OnnwgSzZiBA"
+          }
+        ],
+        "signature": "kNlCPe+vh7CEjMJidZhN9LiH9l63OKN+xS4iJP5lCBcfjRVaZ9ECHMLQ0yo9SKQ6ly13MCYkhtmgJEZn2RleBg"
+      },
+      "epoch": 1,
+      "head": "df85431d05855129c6e28a60a269a45e41a04449dbbc8ae59362babccc1b858d",
+      "authorityFingerprint": "39ef03de843c88ff87782746f977ce1eb4cc0bc9a730a06cf0d8fbcd4f6ee098",
+      "nonce": "3d68f1f7-36ed-4c6b-8f44-f9eab6f64b81",
+      "issued": 1794571585091,
+      "expires": 1794657985091,
+      "invitation": null,
+      "digest": "27d69b805f5a7b0f9b431ec25b57c87c4fa0d307c2fa4be1ccb3820e6b53d040",
+      "endorsement": "YsB4YK3zB+f7riWc2cRkMl8GJdtPWC2T2flN4diP1DIiB523//GOg6erb7gfGIrxBllvLEeYPhG7dpnuJ3rvAg",
+      "signature": "NJNrA4wi93UsZSr716bIQoku2nMZxRm5dFZZM03McjfrvVrWXfszOwF+N4wnACvKzkrCNFGUvnRZ1F/MNyvuDA"
+    },
+    "canonical": "[\"sfera-account-discovery-v1\",4,\"sfera-account-discovery-v1\",\"discovery\",\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\",\"Владелец / 👋\",[\"u-a9b5c3e1-d7fc-42fd-853c-681a307b022b\",\"d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672\",\"QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k\",\"o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g\"],\"6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672\",\"[\\\"sfera-account-devices-v1\\\",\\\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\"],1794571585077,\\\"9523344ae1de54975d3a13c4d9e4dc35b248f446fab1ed3c4dc609dde3977fda\\\",[[\\\"u-a9b5c3e1-d7fc-42fd-853c-681a307b022b\\\",\\\"d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672\\\",\\\"QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k\\\",\\\"o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g\\\",\\\"active\\\"],[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\",\\\"revoked\\\"]],[[\\\"sfera-authority-v1\\\",\\\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\"],1,\\\"\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"6CshDW9Z/m+tHHQOVk5Bn/qGIhQLQJd7p+3GmMVj5pA\\\",\\\"planned\\\",1794571585051,1794571585008,\\\"177485a206961a903eea44d5219ad51505868f34a1cca6b856ae63f6413db07b\\\",\\\"f345873a626c53d3c0b303d63a79c81d9b486c3892f9d48a84c972c08655f8be\\\",\\\"p9NGTvU6YKNDBl6yiVtbCTUHsVDQnskipd2fPosqGnJCw9xlLaZJw+9WEaION0p9vWUZWGDswD6JEEBK7DOsAQ\\\",\\\"DKwffc5l7+yqa2jpe9KOlAmsK+WabS9KQlw7MSc+1wA7im9cTai2+nrwGeESF0xu2TpiKMUzs88OnnwgSzZiBA\\\"]]]\",\"kNlCPe+vh7CEjMJidZhN9LiH9l63OKN+xS4iJP5lCBcfjRVaZ9ECHMLQ0yo9SKQ6ly13MCYkhtmgJEZn2RleBg\",1,\"df85431d05855129c6e28a60a269a45e41a04449dbbc8ae59362babccc1b858d\",\"39ef03de843c88ff87782746f977ce1eb4cc0bc9a730a06cf0d8fbcd4f6ee098\",\"3d68f1f7-36ed-4c6b-8f44-f9eab6f64b81\",1794571585091,1794657985091,null,null]",
+    "digest": "27d69b805f5a7b0f9b431ec25b57c87c4fa0d307c2fa4be1ccb3820e6b53d040",
+    "ownerText": "[\"sfera-account-discovery-owner-v1\",\"27d69b805f5a7b0f9b431ec25b57c87c4fa0d307c2fa4be1ccb3820e6b53d040\"]",
+    "deviceText": "[\"sfera-account-discovery-device-v1\",\"27d69b805f5a7b0f9b431ec25b57c87c4fa0d307c2fa4be1ccb3820e6b53d040\"]"
+  },
+  {
+    "label": "targeted Olm prekey",
+    "card": {
+      "v": 4,
+      "protocol": "sfera-account-discovery-v1",
+      "purpose": "invitation",
+      "identity": "u-a9b5c3e1-d7fc-42fd-853c-681a307b022b",
+      "device": "d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+      "ed": "QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k",
+      "curve": "o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g",
+      "fingerprint": "6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+      "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+      "name": "Владелец / 👋",
+      "registry": {
+        "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+        "anchor": {
+          "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+          "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+          "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+          "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+          "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843"
+        },
+        "version": 1794571585077,
+        "parent": "9523344ae1de54975d3a13c4d9e4dc35b248f446fab1ed3c4dc609dde3977fda",
+        "devices": [
+          {
+            "identity": "u-a9b5c3e1-d7fc-42fd-853c-681a307b022b",
+            "device": "d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+            "ed": "QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k",
+            "curve": "o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g",
+            "fingerprint": "6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+            "status": "active"
+          },
+          {
+            "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+            "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+            "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+            "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "status": "revoked"
+          }
+        ],
+        "authority": [
+          {
+            "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "anchor": {
+              "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+              "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+              "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+              "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+              "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843"
+            },
+            "epoch": 1,
+            "parent": "",
+            "oldEd": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+            "ed": "6CshDW9Z/m+tHHQOVk5Bn/qGIhQLQJd7p+3GmMVj5pA",
+            "mode": "planned",
+            "version": 1794571585051,
+            "previousVersion": 1794571585008,
+            "registryParent": "177485a206961a903eea44d5219ad51505868f34a1cca6b856ae63f6413db07b",
+            "devicesHash": "f345873a626c53d3c0b303d63a79c81d9b486c3892f9d48a84c972c08655f8be",
+            "oldSignature": "p9NGTvU6YKNDBl6yiVtbCTUHsVDQnskipd2fPosqGnJCw9xlLaZJw+9WEaION0p9vWUZWGDswD6JEEBK7DOsAQ",
+            "signature": "DKwffc5l7+yqa2jpe9KOlAmsK+WabS9KQlw7MSc+1wA7im9cTai2+nrwGeESF0xu2TpiKMUzs88OnnwgSzZiBA"
+          }
+        ],
+        "signature": "kNlCPe+vh7CEjMJidZhN9LiH9l63OKN+xS4iJP5lCBcfjRVaZ9ECHMLQ0yo9SKQ6ly13MCYkhtmgJEZn2RleBg"
+      },
+      "epoch": 1,
+      "head": "df85431d05855129c6e28a60a269a45e41a04449dbbc8ae59362babccc1b858d",
+      "authorityFingerprint": "39ef03de843c88ff87782746f977ce1eb4cc0bc9a730a06cf0d8fbcd4f6ee098",
+      "nonce": "35361d0a-4d9c-4369-8014-102867101a40",
+      "issued": 1794571585435,
+      "expires": 1794657985435,
+      "invitation": {
+        "v": 3,
+        "protocol": "olm-v1",
+        "identity": "u-a9b5c3e1-d7fc-42fd-853c-681a307b022b",
+        "device": "d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+        "ed": "QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k",
+        "curve": "o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g",
+        "fingerprint": "6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+        "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+        "name": "Владелец / 👋",
+        "target": "lp-737ee212f9cb91c1246f41de399da0fa24136594e040f006f1691a2fefe9d758",
+        "chat": "lc-76069780e9fb76d2da10906703be303c7d84e52828cfaafe5151cc90d51d1fcb",
+        "key": "9uS3+Uk+8TXKE02XzHKfKNHud0B1wJ3ErmPy3V1VF28",
+        "nonce": "35361d0a-4d9c-4369-8014-102867101a40",
+        "issued": 1794571585435,
+        "expires": 1794657985435,
+        "signature": "nmvuU4zUpLb07+nogYAEC3lGcbMQHtl8RU4YIgOe/ExNpCV8Sm7kWBGkvrG+EHBgm7KKK1kQ/dtLvg91kDasAQ"
+      },
+      "digest": "a269d6d57532e128cb9cbf7a3bbf0c71d389e9c996d7fd8ef2aa1c3e80894dd5",
+      "endorsement": "aKtUPjKyQj6sdJKkdr01UADG24LFFdKQypykjeuu7ZK8CntLgfpK97N8l8WsRzBNwzScIm1mAPjTKLTpfO/tCQ",
+      "signature": "cBAWKmdoEdp34/uenTmClS4+edc9vrF8oDeSETvxgxBXwJIZvYFYHpN5/Dr7/R4Eb8/ASI5bSB/W4ybyHGQiAw"
+    },
+    "canonical": "[\"sfera-account-discovery-v1\",4,\"sfera-account-discovery-v1\",\"invitation\",\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\",\"Владелец / 👋\",[\"u-a9b5c3e1-d7fc-42fd-853c-681a307b022b\",\"d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672\",\"QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k\",\"o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g\"],\"6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672\",\"[\\\"sfera-account-devices-v1\\\",\\\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\"],1794571585077,\\\"9523344ae1de54975d3a13c4d9e4dc35b248f446fab1ed3c4dc609dde3977fda\\\",[[\\\"u-a9b5c3e1-d7fc-42fd-853c-681a307b022b\\\",\\\"d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672\\\",\\\"QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k\\\",\\\"o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g\\\",\\\"active\\\"],[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\",\\\"revoked\\\"]],[[\\\"sfera-authority-v1\\\",\\\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\"],1,\\\"\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"6CshDW9Z/m+tHHQOVk5Bn/qGIhQLQJd7p+3GmMVj5pA\\\",\\\"planned\\\",1794571585051,1794571585008,\\\"177485a206961a903eea44d5219ad51505868f34a1cca6b856ae63f6413db07b\\\",\\\"f345873a626c53d3c0b303d63a79c81d9b486c3892f9d48a84c972c08655f8be\\\",\\\"p9NGTvU6YKNDBl6yiVtbCTUHsVDQnskipd2fPosqGnJCw9xlLaZJw+9WEaION0p9vWUZWGDswD6JEEBK7DOsAQ\\\",\\\"DKwffc5l7+yqa2jpe9KOlAmsK+WabS9KQlw7MSc+1wA7im9cTai2+nrwGeESF0xu2TpiKMUzs88OnnwgSzZiBA\\\"]]]\",\"kNlCPe+vh7CEjMJidZhN9LiH9l63OKN+xS4iJP5lCBcfjRVaZ9ECHMLQ0yo9SKQ6ly13MCYkhtmgJEZn2RleBg\",1,\"df85431d05855129c6e28a60a269a45e41a04449dbbc8ae59362babccc1b858d\",\"39ef03de843c88ff87782746f977ce1eb4cc0bc9a730a06cf0d8fbcd4f6ee098\",\"35361d0a-4d9c-4369-8014-102867101a40\",1794571585435,1794657985435,\"[\\\"sfera-invitation\\\",3,\\\"olm-v1\\\",\\\"u-a9b5c3e1-d7fc-42fd-853c-681a307b022b\\\",\\\"d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672\\\",\\\"QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k\\\",\\\"o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g\\\",\\\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"Владелец / 👋\\\",\\\"lp-737ee212f9cb91c1246f41de399da0fa24136594e040f006f1691a2fefe9d758\\\",\\\"lc-76069780e9fb76d2da10906703be303c7d84e52828cfaafe5151cc90d51d1fcb\\\",\\\"9uS3+Uk+8TXKE02XzHKfKNHud0B1wJ3ErmPy3V1VF28\\\",\\\"35361d0a-4d9c-4369-8014-102867101a40\\\",1794571585435,1794657985435]\",\"nmvuU4zUpLb07+nogYAEC3lGcbMQHtl8RU4YIgOe/ExNpCV8Sm7kWBGkvrG+EHBgm7KKK1kQ/dtLvg91kDasAQ\"]",
+    "digest": "a269d6d57532e128cb9cbf7a3bbf0c71d389e9c996d7fd8ef2aa1c3e80894dd5",
+    "ownerText": "[\"sfera-account-discovery-owner-v1\",\"a269d6d57532e128cb9cbf7a3bbf0c71d389e9c996d7fd8ef2aa1c3e80894dd5\"]",
+    "deviceText": "[\"sfera-account-discovery-device-v1\",\"a269d6d57532e128cb9cbf7a3bbf0c71d389e9c996d7fd8ef2aa1c3e80894dd5\"]"
+  },
+  {
+    "label": "explicit reverify owner",
+    "card": {
+      "v": 4,
+      "protocol": "sfera-account-discovery-v1",
+      "purpose": "discovery",
+      "identity": "u-a9b5c3e1-d7fc-42fd-853c-681a307b022b",
+      "device": "d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+      "ed": "QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k",
+      "curve": "o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g",
+      "fingerprint": "6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+      "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+      "name": "Владелец / 👋",
+      "registry": {
+        "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+        "anchor": {
+          "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+          "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+          "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+          "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+          "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843"
+        },
+        "version": 1794571585747,
+        "parent": "d9c0ea76e52af4cf35dcd5d96d26949678515b38feeb273ca06d767358b04b2c",
+        "devices": [
+          {
+            "identity": "u-a9b5c3e1-d7fc-42fd-853c-681a307b022b",
+            "device": "d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+            "ed": "QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k",
+            "curve": "o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g",
+            "fingerprint": "6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672",
+            "status": "active"
+          },
+          {
+            "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+            "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+            "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+            "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "status": "revoked"
+          }
+        ],
+        "authority": [
+          {
+            "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "anchor": {
+              "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+              "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+              "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+              "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+              "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843"
+            },
+            "epoch": 1,
+            "parent": "",
+            "oldEd": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+            "ed": "6CshDW9Z/m+tHHQOVk5Bn/qGIhQLQJd7p+3GmMVj5pA",
+            "mode": "planned",
+            "version": 1794571585051,
+            "previousVersion": 1794571585008,
+            "registryParent": "177485a206961a903eea44d5219ad51505868f34a1cca6b856ae63f6413db07b",
+            "devicesHash": "f345873a626c53d3c0b303d63a79c81d9b486c3892f9d48a84c972c08655f8be",
+            "oldSignature": "p9NGTvU6YKNDBl6yiVtbCTUHsVDQnskipd2fPosqGnJCw9xlLaZJw+9WEaION0p9vWUZWGDswD6JEEBK7DOsAQ",
+            "signature": "DKwffc5l7+yqa2jpe9KOlAmsK+WabS9KQlw7MSc+1wA7im9cTai2+nrwGeESF0xu2TpiKMUzs88OnnwgSzZiBA"
+          },
+          {
+            "user": "lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+            "anchor": {
+              "identity": "u-813fb52d-2a89-4818-8be2-301d5cd81589",
+              "device": "d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843",
+              "ed": "/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk",
+              "curve": "DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA",
+              "fingerprint": "e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843"
+            },
+            "epoch": 2,
+            "parent": "df85431d05855129c6e28a60a269a45e41a04449dbbc8ae59362babccc1b858d",
+            "oldEd": "6CshDW9Z/m+tHHQOVk5Bn/qGIhQLQJd7p+3GmMVj5pA",
+            "ed": "ze0SQvIBEIOQkKVVQAm12Wu2zSvlkDfwpZ4BLiCfpgg",
+            "mode": "reverify",
+            "version": 1794571585747,
+            "previousVersion": 1794571585077,
+            "registryParent": "d9c0ea76e52af4cf35dcd5d96d26949678515b38feeb273ca06d767358b04b2c",
+            "devicesHash": "b34f495c7f3ee7e7b88c624afa1e43095a0db47ee0f870b4951076eb19907e48",
+            "signature": "bxRvd18leyi8cbw2CluNOfDW102DKlG6z85nree4uUoHlZnE1wrxkHC7IupdOt3u7KtnFw6+oPUZsO9ytL/6CA"
+          }
+        ],
+        "signature": "LW3+N/CP8jmBtDPnus9n1iv09V3vcn23WVN9OBtgNxSCFJew0zpmSxIxxGsFg/qSITswzIgsNInKChsoeoY3CA"
+      },
+      "epoch": 2,
+      "head": "a5e96fe5229080d0ced0f8edfe049d5b81a3306ffea69da4e03e2c75c833b665",
+      "authorityFingerprint": "199fc8d0d578da49f4bb777ab8712f42b04db047b32be72155ed0c48445f95c2",
+      "nonce": "cddfc1f2-0f6a-48ec-902b-8d5ac8e59ec9",
+      "issued": 1794571585767,
+      "expires": 1794657985767,
+      "invitation": null,
+      "digest": "7b40eff501a6bb40d81bf2a1a51feecedbf3c3bf406bd329ddcf4ed21757fe5f",
+      "endorsement": "WYfeU8qSUArMD/8Gr7mIxnIqkXY1xe5VXacU2NcYVAVjCDIBYfy35jyEGgwTfUQ3eICWndsvhATkUYtM/epRDg",
+      "signature": "uB9Mxy9WVqycnxZMBjl7NzS5P0uQkFDDUEy9zvimvhXM+nuNVgFmAwEKGyovT+39wADl1Vz05S3f5UH3BL0vDQ"
+    },
+    "canonical": "[\"sfera-account-discovery-v1\",4,\"sfera-account-discovery-v1\",\"discovery\",\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\",\"Владелец / 👋\",[\"u-a9b5c3e1-d7fc-42fd-853c-681a307b022b\",\"d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672\",\"QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k\",\"o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g\"],\"6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672\",\"[\\\"sfera-account-devices-v1\\\",\\\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\"],1794571585747,\\\"d9c0ea76e52af4cf35dcd5d96d26949678515b38feeb273ca06d767358b04b2c\\\",[[\\\"u-a9b5c3e1-d7fc-42fd-853c-681a307b022b\\\",\\\"d-6fa1567aa7913e5620c28a298a557a9919349b16c92c557faaca35a14c1b8672\\\",\\\"QboIYpVujXPGs0AGogBx+AemZ8/A6YsJx472VfPTa+k\\\",\\\"o5S8A0F6uEGVn5/efr4ISVrTveRikD/zqf8/BOO0h0g\\\",\\\"active\\\"],[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\",\\\"revoked\\\"]],[[\\\"sfera-authority-v1\\\",\\\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\"],1,\\\"\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"6CshDW9Z/m+tHHQOVk5Bn/qGIhQLQJd7p+3GmMVj5pA\\\",\\\"planned\\\",1794571585051,1794571585008,\\\"177485a206961a903eea44d5219ad51505868f34a1cca6b856ae63f6413db07b\\\",\\\"f345873a626c53d3c0b303d63a79c81d9b486c3892f9d48a84c972c08655f8be\\\",\\\"p9NGTvU6YKNDBl6yiVtbCTUHsVDQnskipd2fPosqGnJCw9xlLaZJw+9WEaION0p9vWUZWGDswD6JEEBK7DOsAQ\\\",\\\"DKwffc5l7+yqa2jpe9KOlAmsK+WabS9KQlw7MSc+1wA7im9cTai2+nrwGeESF0xu2TpiKMUzs88OnnwgSzZiBA\\\"],[\\\"sfera-authority-v1\\\",\\\"lp-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",[\\\"u-813fb52d-2a89-4818-8be2-301d5cd81589\\\",\\\"d-e4b946dd9e09a7b04b365a50b31d7fd5b7c3eac06f92b1a5decc5d6015e2d843\\\",\\\"/DfdjPpsDVUzmc5mQMSrJseTYgTHn9wVhnC98eWP1Qk\\\",\\\"DM5w5Et5ATETRompS7quMPFo8JW3o4ZzD9BbGXsSPGA\\\"],2,\\\"df85431d05855129c6e28a60a269a45e41a04449dbbc8ae59362babccc1b858d\\\",\\\"6CshDW9Z/m+tHHQOVk5Bn/qGIhQLQJd7p+3GmMVj5pA\\\",\\\"ze0SQvIBEIOQkKVVQAm12Wu2zSvlkDfwpZ4BLiCfpgg\\\",\\\"reverify\\\",1794571585747,1794571585077,\\\"d9c0ea76e52af4cf35dcd5d96d26949678515b38feeb273ca06d767358b04b2c\\\",\\\"b34f495c7f3ee7e7b88c624afa1e43095a0db47ee0f870b4951076eb19907e48\\\",\\\"\\\",\\\"bxRvd18leyi8cbw2CluNOfDW102DKlG6z85nree4uUoHlZnE1wrxkHC7IupdOt3u7KtnFw6+oPUZsO9ytL/6CA\\\"]]]\",\"LW3+N/CP8jmBtDPnus9n1iv09V3vcn23WVN9OBtgNxSCFJew0zpmSxIxxGsFg/qSITswzIgsNInKChsoeoY3CA\",2,\"a5e96fe5229080d0ced0f8edfe049d5b81a3306ffea69da4e03e2c75c833b665\",\"199fc8d0d578da49f4bb777ab8712f42b04db047b32be72155ed0c48445f95c2\",\"cddfc1f2-0f6a-48ec-902b-8d5ac8e59ec9\",1794571585767,1794657985767,null,null]",
+    "digest": "7b40eff501a6bb40d81bf2a1a51feecedbf3c3bf406bd329ddcf4ed21757fe5f",
+    "ownerText": "[\"sfera-account-discovery-owner-v1\",\"7b40eff501a6bb40d81bf2a1a51feecedbf3c3bf406bd329ddcf4ed21757fe5f\"]",
+    "deviceText": "[\"sfera-account-discovery-device-v1\",\"7b40eff501a6bb40d81bf2a1a51feecedbf3c3bf406bd329ddcf4ed21757fe5f\"]"
+  }
+]

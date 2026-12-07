@@ -1,0 +1,1 @@
+{"static":{"formats":["image/png","image/webp"],"width":512,"height":512,"maxBytes":524288,"transparent":true},"animated":{"formats":["image/webp"],"width":512,"height":512,"maxBytes":1048576,"maxDuration":3,"maxFps":30},"video":{"formats":["video/webm"],"codec":"vp9","width":512,"height":512,"maxBytes":524288,"maxDuration":3,"maxFps":30,"audio":false}}

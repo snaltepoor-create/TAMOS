@@ -1,0 +1,1 @@
+CREATE TABLE user_reports(id INTEGER PRIMARY KEY,reporter TEXT NOT NULL REFERENCES users(id),target TEXT NOT NULL REFERENCES users(id),reason TEXT NOT NULL,created INTEGER NOT NULL);

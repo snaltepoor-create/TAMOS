@@ -1,0 +1,12 @@
+PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, name TEXT NOT NULL, password TEXT NOT NULL, bio TEXT DEFAULT '', created INTEGER);
+CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), expires INTEGER);
+CREATE TABLE IF NOT EXISTS chats(id TEXT PRIMARY KEY, kind TEXT NOT NULL, title TEXT NOT NULL, owner TEXT REFERENCES users(id), created INTEGER);
+CREATE TABLE IF NOT EXISTS members(chat_id TEXT REFERENCES chats(id), user_id TEXT REFERENCES users(id), muted INTEGER DEFAULT 0, archived INTEGER DEFAULT 0, pinned INTEGER DEFAULT 0, last_read INTEGER DEFAULT 0, PRIMARY KEY(chat_id,user_id));
+CREATE TABLE IF NOT EXISTS messages(id TEXT PRIMARY KEY, chat_id TEXT REFERENCES chats(id), sender TEXT REFERENCES users(id), text TEXT NOT NULL, attachment TEXT, reply_to TEXT, forwarded TEXT, poll TEXT, created INTEGER, edited INTEGER, deleted INTEGER DEFAULT 0, pinned INTEGER DEFAULT 0, scheduled INTEGER DEFAULT 0);
+CREATE INDEX IF NOT EXISTS messages_chat_time ON messages(chat_id,created);
+CREATE TABLE IF NOT EXISTS reactions(message_id TEXT REFERENCES messages(id), user_id TEXT REFERENCES users(id), emoji TEXT, PRIMARY KEY(message_id,user_id,emoji));
+CREATE TABLE IF NOT EXISTS votes(message_id TEXT REFERENCES messages(id), user_id TEXT REFERENCES users(id), option_idx INTEGER, PRIMARY KEY(message_id,user_id));
+CREATE TABLE IF NOT EXISTS uploads(id TEXT PRIMARY KEY, owner TEXT REFERENCES users(id), name TEXT, mime TEXT, size INTEGER);
+CREATE TABLE IF NOT EXISTS contacts(user_id TEXT REFERENCES users(id), contact_id TEXT REFERENCES users(id), PRIMARY KEY(user_id,contact_id));
+CREATE TABLE IF NOT EXISTS blocks(user_id TEXT REFERENCES users(id), blocked_id TEXT REFERENCES users(id), PRIMARY KEY(user_id,blocked_id));

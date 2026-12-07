@@ -1,0 +1,1 @@
+Updated the server connection and restored offline access to already downloaded conversations for saved accounts. The F-Droid build uses its own background connection and receives updates through F-Droid. This edition uses the PolyForm Noncommercial 1.0.0 license.

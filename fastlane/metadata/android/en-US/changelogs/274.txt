@@ -1,0 +1,1 @@
+First Android build prepared for F-Droid. Updates are handled by the store. Background connections use the app's own transport.

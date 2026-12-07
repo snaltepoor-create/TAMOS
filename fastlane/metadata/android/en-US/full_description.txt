@@ -1,0 +1,5 @@
+TAMOS is a messenger for direct conversations, groups and channels. Send messages, share photos and files, and make voice or video calls. Use polls in group chats and organize conversations with folders and an archive.
+
+This edition connects directly to a TAMOS server over HTTPS. Background notifications use the app's own connection where supported by Android. Sign-in, messaging and calls require access to a compatible TAMOS server. The platform and network settings determine which background features are available.
+
+The app uses the official TAMOS server for sign-in and delivery. This edition is updated through the TAMOS repository in the F-Droid client and does not include Google Cast, local ML Kit translation or the built-in VPN.

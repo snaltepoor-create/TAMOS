@@ -1,0 +1,18 @@
+package app.sfera.messenger;
+import android.app.*;import android.content.*;import android.os.*;import android.content.pm.ServiceInfo;import android.media.*;import android.media.projection.*;import android.hardware.display.*;import android.graphics.*;import android.util.Base64;import java.io.*;import java.nio.*;
+public class ScreenService extends Service {
+ MediaProjection projection;VirtualDisplay display;ImageReader reader;HandlerThread worker;long last;boolean stopping;
+ public int onStartCommand(Intent intent,int flags,int id){if(intent!=null&&"stop".equals(intent.getAction())){stopSelf();return START_NOT_STICKY;}if(projection!=null)return START_NOT_STICKY;
+  NotificationManager nm=getSystemService(NotificationManager.class);nm.createNotificationChannel(new NotificationChannel("screen",NativeLocale.text("Демонстрация экрана"),NotificationManager.IMPORTANCE_LOW));Intent stop=new Intent(this,ScreenService.class).setAction("stop");PendingIntent action=PendingIntent.getService(this,9,stop,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
+  if(intent==null||"stop".equals(intent.getAction())){stopSelf();return START_NOT_STICKY;}
+  Notification n=new Notification.Builder(this,"screen").setSmallIcon(R.drawable.ic_notification).setContentTitle(NativeLocale.text("Сфера — показ экрана")).setContentText(NativeLocale.text("Экран виден собеседнику")).addAction(new Notification.Action.Builder(null,NativeLocale.text("Остановить"),action).build()).setOngoing(true).build();
+  if(Build.VERSION.SDK_INT>=29)startForeground(16,n,ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);else startForeground(16,n);
+  try{projection=getSystemService(MediaProjectionManager.class).getMediaProjection(Activity.RESULT_OK,intent.getParcelableExtra("permission"));projection.registerCallback(new MediaProjection.Callback(){public void onStop(){stopSelf();}},new Handler(getMainLooper()));
+   android.util.DisplayMetrics metrics=getResources().getDisplayMetrics();int width=Math.min(720,metrics.widthPixels),height=Math.max(1,Math.round(metrics.heightPixels*(width/(float)metrics.widthPixels)));reader=ImageReader.newInstance(width,height,PixelFormat.RGBA_8888,2);worker=new HandlerThread("SferaScreen");worker.start();
+   reader.setOnImageAvailableListener(r->{try(Image image=r.acquireLatestImage()){if(image==null||System.currentTimeMillis()-last<200)return;last=System.currentTimeMillis();Image.Plane plane=image.getPlanes()[0];int stride=plane.getRowStride()/plane.getPixelStride();Bitmap padded=Bitmap.createBitmap(stride,height,Bitmap.Config.ARGB_8888);padded.copyPixelsFromBuffer(plane.getBuffer());Bitmap bitmap=Bitmap.createBitmap(padded,0,0,width,height);ByteArrayOutputStream out=new ByteArrayOutputStream();bitmap.compress(Bitmap.CompressFormat.JPEG,65,out);if(bitmap!=padded)bitmap.recycle();padded.recycle();MainActivity.screenEvent("frame",Base64.encodeToString(out.toByteArray(),Base64.NO_WRAP));}catch(Exception e){MainActivity.screenEvent("error",NativeLocale.text("Не удалось прочитать экран"));}},new Handler(worker.getLooper()));
+   display=projection.createVirtualDisplay("SferaScreen",width,height,metrics.densityDpi,DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,reader.getSurface(),null,null);
+  }catch(Exception e){MainActivity.screenEvent("error",NativeLocale.text("Не удалось начать показ экрана"));stopSelf();}return START_NOT_STICKY;
+ }
+ public void onDestroy(){if(display!=null)display.release();if(reader!=null)reader.close();if(projection!=null)projection.stop();if(worker!=null)worker.quitSafely();MainActivity.screenEvent("end","");super.onDestroy();}
+ public IBinder onBind(Intent i){return null;}
+}

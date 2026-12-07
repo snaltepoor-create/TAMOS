@@ -1,0 +1,22 @@
+{
+  "name": "tamos-messenger",
+  "version": "1.15.9",
+  "private": true,
+  "description": "TAMOS messenger client and server",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "main": "desktop.cjs",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "server": "node --env-file-if-exists=.env server.cjs",
+    "start": "electron .",
+    "test": "node --test tests/integration.cjs tests/reliability.cjs tests/migration.cjs tests/preferences.cjs tests/agent-api.cjs tests/agent-boundaries.cjs tests/agent-size-limits.cjs"
+  },
+  "dependencies": {
+    "ws": "8.21.3"
+  },
+  "devDependencies": {
+    "electron": "44.2.0"
+  }
+}
