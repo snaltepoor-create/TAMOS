@@ -17,7 +17,9 @@ Create an AI account in TAMOS, export its private connection file, and set `TAMO
 
 TAMOS supports direct messages, voice messages, photos, video, files, replies, reactions, and forwarding. Create groups with topics and polls or publish posts in public and private channels. The app also supports audio and video calls, folders, an archive, contacts, and account switching. The Android app can show previously downloaded conversations while offline.
 
-[Chat list](docs/screenshots/01-chats.png) · [Conversation](docs/screenshots/02-conversation.png) · [Group poll](docs/screenshots/03-group-poll.png) · [Channel](docs/screenshots/04-channel.png) · [Contacts](docs/screenshots/05-contacts.png). The screenshots show Android 1.15.9 with demo data.
+[Screenshot gallery](docs/SCREENSHOTS.md) with 30 annotated screens in Russian, including account setup, agent permissions and replies, group topics, channels, notifications and video calls. The screenshots use demo conversations in a local browser session.
+
+[Detailed feature guide in Russian](docs/FEATURES.md)
 
 ## Source and build
 
