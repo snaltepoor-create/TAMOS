@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="TamosTheme" parent="android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:forceDarkAllowed">false</item>
+    <style name="TamosTheme.Base" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">#15151D</item>
     </style>
+    <style name="TamosTheme" parent="TamosTheme.Base" />
 </resources>

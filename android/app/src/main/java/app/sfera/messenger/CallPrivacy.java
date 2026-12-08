@@ -31,7 +31,7 @@ final class CallPrivacy {
   TextView brand=text("TAMOS",12,0xffb5a4ff);brand.setLetterSpacing(.16f);body.addView(brand);
   avatar=new Avatar();LinearLayout.LayoutParams picture=new LinearLayout.LayoutParams(dp(128),dp(128));picture.setMargins(0,dp(24),0,dp(18));body.addView(avatar,picture);
   kind=text("",14,0xffb5a4ff);body.addView(kind);
-  name=text("",26,Color.WHITE);name.setTypeface(android.graphics.Typeface.create("sans-serif-medium",0));LinearLayout.LayoutParams title=new LinearLayout.LayoutParams(-1,-2);title.topMargin=dp(12);body.addView(name,title);
+  name=text("",26,Color.WHITE);name.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));LinearLayout.LayoutParams title=new LinearLayout.LayoutParams(-1,-2);title.topMargin=dp(12);body.addView(name,title);
   username=text("",15,0xffc4bfce);username.setTextDirection(View.TEXT_DIRECTION_LTR);body.addView(username);
   status=text("",14,0xffc4bfce);LinearLayout.LayoutParams sub=new LinearLayout.LayoutParams(-1,-2);sub.topMargin=dp(8);body.addView(status,sub);
   LinearLayout controls=new LinearLayout(a);controls.setGravity(Gravity.CENTER);LinearLayout.LayoutParams row=new LinearLayout.LayoutParams(-1,-2);row.setMargins(0,dp(28),0,dp(12));body.addView(controls,row);
@@ -134,7 +134,7 @@ final class CallPrivacy {
   void release(){if(photo!=null){photo.recycle();photo=null;}}
   @Override protected void onDraw(Canvas canvas){super.onDraw(canvas);float r=Math.min(getWidth(),getHeight())/2f,cx=getWidth()/2f,cy=getHeight()/2f;paint.setStyle(Paint.Style.FILL);paint.setColor(0xff3a304d);canvas.drawCircle(cx,cy,r,paint);
    if(photo!=null){canvas.save();Path clip=new Path();clip.addCircle(cx,cy,r-dp(2),Path.Direction.CW);canvas.clipPath(clip);int side=Math.min(photo.getWidth(),photo.getHeight()),x=(photo.getWidth()-side)/2,y=(photo.getHeight()-side)/2;canvas.drawBitmap(photo,new Rect(x,y,x+side,y+side),new RectF(cx-r,cy-r,cx+r,cy+r),paint);canvas.restore();}
-   else{paint.setColor(0xffdfd3f7);paint.setTextSize(dp(42));paint.setTextAlign(Paint.Align.CENTER);paint.setTypeface(Typeface.create("sans-serif-medium",0));canvas.drawText(initials,cx,cy-(paint.ascent()+paint.descent())/2,paint);}
+   else{paint.setColor(0xffdfd3f7);paint.setTextSize(dp(42));paint.setTextAlign(Paint.Align.CENTER);paint.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));canvas.drawText(initials,cx,cy-(paint.ascent()+paint.descent())/2,paint);}
    paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(dp(2));paint.setColor(0xffba9fe3);canvas.drawCircle(cx,cy,r-dp(1),paint);
   }
  }
