@@ -17,6 +17,23 @@ npm run server
 
 Пример локальных параметров сервера находится в `.env.example`. Скопируйте его в `.env` для настройки хоста, порта, каталога данных или включения Agent API. При разработке для отдельного профиля клиента укажите `SFERA_PROFILE`. Адрес удалённого сервера для нового профиля клиента можно задать переменной `SFERA_SERVER_URL` с адресом HTTPS.
 
+### Установщик Windows x64
+
+Для сборки нужны Python 3.12 или новее, NSIS 3, ZIP Electron `44.2.0` для Windows x64 и архив npm-пакета `ws` версии из `package-lock.json`. Выполните `npm ci --prefix core/network/native` для подготовки DPAPI. Скрипт проверяет контрольную сумму архива `ws` по lock-файлу.
+
+```powershell
+python scripts/build-windows-release.py `
+  --electron C:/tools/electron-v44.2.0-win32-x64.zip `
+  --ws-package C:/tools/ws-8.21.3.tgz `
+  --native-modules core/network/native/node_modules `
+  --makensis C:/tools/nsis/makensis.exe `
+  --build-dir ./work/windows-release `
+  --output ./output/TAMOS-Windows-x64-1.15.16-Setup.exe `
+  --version 1.15.16 --origin https://2.27.106.110
+```
+
+Для каждой сборки задайте новую рабочую папку. `--origin` задаёт HTTPS-адрес для первого запуска установочной версии. Профиль установочной версии хранится отдельно от программы в `%LOCALAPPDATA%\TAMOS\desktop-data`.
+
 ### Экспериментальный P2P в Windows
 
 Обычная серверная переписка доступна после шагов выше. Для отдельной проверки P2P соберите нативный модуль из Rust:

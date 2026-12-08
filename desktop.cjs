@@ -3,10 +3,14 @@ const { app, BrowserWindow, ipcMain, shell, session, desktopCapturer, dialog, sa
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
-if(require('./package.json').tamosIpOnly===true)require('./core/connection-policy.cjs').install();
+const metadata = require('./package.json');
+const publicOrigin = app.isPackaged && metadata.tamosServerOrigin;
+if(metadata.tamosIpOnly===true)require('./core/connection-policy.cjs').install();
 const explicitlyIsolatedProfile=!!process.env.SFERA_PROFILE;
-require('./core/desktop-pilot.cjs').applyPilotDefaults(require('./package.json'),process.env,__dirname,app.getPath('appData'));
-const root = process.env.SFERA_HOME || (app.isPackaged ? (process.platform==='win32'?path.resolve(process.resourcesPath, '..', '..'):path.join(app.getPath('appData'),'Sfera')) : __dirname);
+require('./core/desktop-pilot.cjs').applyPilotDefaults(metadata,process.env,__dirname,app.getPath('appData'));
+const bundledHome = process.platform==='win32'?path.resolve(process.resourcesPath, '..', '..'):path.join(app.getPath('appData'),'Sfera');
+const publicHome = path.join(process.env.LOCALAPPDATA || app.getPath('appData'), 'TAMOS');
+const root = process.env.SFERA_HOME || (publicOrigin ? publicHome : app.isPackaged ? bundledHome : __dirname);
 const profile = process.env.SFERA_PROFILE || path.join(root, 'desktop-data');
 fs.mkdirSync(profile, { recursive: true });
 const locale=require('./core/localization.cjs').createLocale(profile);
@@ -16,7 +20,7 @@ app.setAppUserModelId('Sfera.Messenger.Internet');app.setName('TAMOS');
 const localPort=Number(process.env.SFERA_LOCAL_PORT||4310);
 const localOrigin='http://127.0.0.1:'+localPort;
 let localTranslation;
-let win, child, origin = process.env.SFERA_SERVER_URL || localOrigin;
+let win, child, origin = process.env.SFERA_SERVER_URL || publicOrigin || localOrigin;
 const vault=require('./core/vault.cjs').createVault(profile,safeStorage);
 const configPath = path.join(profile, 'connection.json');
 try { origin = JSON.parse(fs.readFileSync(configPath, 'utf8')).origin || origin; } catch {}
