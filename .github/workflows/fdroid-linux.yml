@@ -2,6 +2,11 @@ name: F-Droid Android build
 
 'on':
   workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Optional release tag or commit to build
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -12,6 +17,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
       - name: Install build toolchains
         shell: bash
         run: |
@@ -21,10 +28,15 @@ jobs:
           printf '%s\n' "$JAVA_HOME_17_X64/bin" "$RUNNER_TEMP/gradle-8.14/bin" >> "$GITHUB_PATH"
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
+          sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$sdkmanager" ]]; then
+            sdkmanager="$(find "$sdk/cmdline-tools" -type f -path '*/bin/sdkmanager' -print | sort -V | tail -n 1)"
+          fi
+          test -x "$sdkmanager"
           set +o pipefail
-          yes | sdkmanager --licenses > /dev/null
+          yes | "$sdkmanager" --sdk_root="$sdk" --licenses > /dev/null
           set -o pipefail
-          sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+          "$sdkmanager" --sdk_root="$sdk" 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
           rustup toolchain install 1.100.0 --profile minimal
           rustup target add --toolchain 1.100.0 aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
           curl --fail --location --silent --show-error https://services.gradle.org/distributions/gradle-8.14-bin.zip -o "$RUNNER_TEMP/gradle-8.14-bin.zip"
