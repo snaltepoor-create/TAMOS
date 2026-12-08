@@ -11,8 +11,8 @@ android {
   applicationId 'app.tamos.messenger'
   minSdk 28
   targetSdk 35
-  versionCode 280
-  versionName '1.15.16'
+  versionCode 281
+  versionName '1.15.17'
   ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64' }
   resValue 'string', 'app_name', 'TAMOS'
   buildConfigField 'boolean', 'IP_ONLY', 'true'

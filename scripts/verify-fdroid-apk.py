@@ -17,7 +17,7 @@ def dump(*args):
 
 
 badging = dump('badging', str(apk))
-assert f"package: name='{package}' versionCode='280' versionName='1.15.16'" in badging, 'Unexpected package or version'
+assert f"package: name='{package}' versionCode='281' versionName='1.15.17'" in badging, 'Unexpected package or version'
 assert ('application-debuggable' in badging) == (channel == 'debug'), 'Unexpected debug flag'
 manifest = dump('xmltree', str(apk), 'AndroidManifest.xml')
 for identifier in ('REQUEST_INSTALL_PACKAGES', 'com.google.android.gms', 'com.google.firebase',
@@ -44,7 +44,7 @@ with zipfile.ZipFile(apk) as archive:
     for document in ('LICENSE', 'NOTICE'):
         assert archive.read(f'assets/licenses/{document}') == (root / document).read_bytes(), document
     assert b'https://2.27.106.110' in archive.read('assets/web/ip-transport.js')
-    assert b'"1.15.16"' in archive.read('assets/web/build-info.js')
+    assert b'"1.15.17"' in archive.read('assets/web/build-info.js')
     for asset in ('updates.js', 'release-key.js', 'release-key.json', 'tamos-vpn.js'):
         assert f'assets/web/{asset}' not in names, f'APK bundles self-updater asset {asset}'
         assert f'src="/{asset}"'.encode() not in archive.read('assets/web/index.html')

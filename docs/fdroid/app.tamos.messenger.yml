@@ -1,0 +1,37 @@
+Categories:
+  - Messaging
+License: AGPL-3.0-only
+AuthorEmail: supmarmel@gmail.com
+SourceCode: https://github.com/snaltepoor-create/TAMOS
+IssueTracker: https://github.com/snaltepoor-create/TAMOS/issues
+Changelog: https://github.com/snaltepoor-create/TAMOS/tree/HEAD/fastlane/metadata/android/en-US/changelogs
+
+AutoName: TAMOS
+
+RepoType: git
+Repo: https://github.com/snaltepoor-create/TAMOS.git
+
+Builds:
+  - versionName: 1.15.17
+    versionCode: 281
+    commit: v1.15.17
+    subdir: android/app
+    sudo:
+      - apt-get update
+      - apt-get install -y build-essential nodejs python3 rustup
+    prebuild:
+      - rustup default 1.100.0
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - fdroid
+    ndk: 28.2.13676358
+
+AntiFeatures:
+  TetheredNet:
+    en-US: Account sign-in and delivery use the official TAMOS server.
+    ru-RU: Для входа в аккаунт и доставки сообщений используется сервер TAMOS.
+
+AutoUpdateMode: None
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+CurrentVersion: 1.15.17
+CurrentVersionCode: 281

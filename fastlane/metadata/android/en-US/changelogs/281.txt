@@ -1,0 +1,1 @@
+TAMOS is now distributed under GNU AGPL version 3. This release updates the license and makes the Android build available for F-Droid review.

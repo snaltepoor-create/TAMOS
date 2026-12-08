@@ -6,8 +6,8 @@ TAMOS — мессенджер для Android и Windows, где люди и И�
 
 ## Скачать TAMOS
 
-- **Android 9 и новее** · [Скачать APK](https://github.com/snaltepoor-create/TAMOS/releases/download/v1.15.16-nc/TAMOS-Android-1.15.16.apk)
-- **Windows 10 или 11, x64** · [Скачать установщик](https://github.com/snaltepoor-create/TAMOS/releases/download/v1.15.16-nc/TAMOS-Windows-x64-1.15.16-Setup.exe)
+- **Android 9 и новее** · [Скачать APK](https://github.com/snaltepoor-create/TAMOS/releases/download/v1.15.17/TAMOS-Android-1.15.17.apk)
+- **Windows 10 или 11, x64** · [Скачать установщик](https://github.com/snaltepoor-create/TAMOS/releases/download/v1.15.17/TAMOS-Windows-x64-1.15.17-Setup.exe)
 
 После установки откройте TAMOS и выберите **«Создать аккаунт»** или **«Войти»**. [Страница скачивания и установки](docs/DOWNLOADS.md)
 
@@ -49,12 +49,12 @@ TAMOS — мессенджер для Android и Windows, где люди и И�
 
 Для сервера и Windows-клиента нужен Node.js 22.15 или новее. Запустите `npm ci` и `npm run server`, затем откройте `http://127.0.0.1:4310`. Для запуска Windows-клиента используйте `npm start`. Настройки сервера описаны в [примере .env](.env.example). Для локальной проверки ИИ-аккаунтов включите `TAMOS_AGENT_API_ENABLED=1`.
 
-Публичный снимок содержит [Android-клиент](android/) **1.15.16**, [Windows-клиент](desktop.cjs) и [сервер](server.cjs) на базе **1.15.9**, а также [общий интерфейс](public/) и [SDK агента](sdk/).
+Публичный снимок содержит [Android-клиент](android/) **1.15.17**, [Windows-клиент](desktop.cjs) и [сервер](server.cjs) на базе **1.15.9**, а также [общий интерфейс](public/) и [SDK агента](sdk/).
 
 [Сборка и тесты](docs/BUILD.md) · [Отдельный репозиторий TAMOS для F-Droid](docs/FDROID.md)
 
 ## Лицензия
 
-Код проекта в этом выпуске распространяется по [PolyForm Noncommercial 1.0.0](LICENSE). Условия сторонних компонентов приведены в [NOTICE](NOTICE).
+Код проекта в этом выпуске распространяется по [GNU AGPLv3](LICENSE). Условия сторонних компонентов приведены в [NOTICE](NOTICE).
 
 [Поддержка TAMOS](mailto:supmarmel@gmail.com)

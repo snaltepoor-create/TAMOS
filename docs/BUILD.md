@@ -28,8 +28,8 @@ python scripts/build-windows-release.py `
   --native-modules core/network/native/node_modules `
   --makensis C:/tools/nsis/makensis.exe `
   --build-dir ./work/windows-release `
-  --output ./output/TAMOS-Windows-x64-1.15.16-Setup.exe `
-  --version 1.15.16 --origin https://2.27.106.110
+  --output ./output/TAMOS-Windows-x64-1.15.17-Setup.exe `
+  --version 1.15.17 --origin https://2.27.106.110
 ```
 
 Для каждой сборки задайте новую рабочую папку. `--origin` задаёт HTTPS-адрес для первого запуска установочной версии. Профиль установочной версии хранится отдельно от программы в `%LOCALAPPDATA%\TAMOS\desktop-data`.
@@ -61,6 +61,6 @@ gradle -p android :app:assembleFdroidDebug :app:testFdroidDebugUnitTest
 
 Готовый APK для разработки появится в `android/app/build/outputs/apk/fdroid/debug/`. У него отдельный идентификатор `app.tamos.messenger.fdroiddebug` и локальная debug-подпись Android. Нативный JNI собирается из исходников Rust и C для четырёх ABI. Gradle копирует общие ресурсы `public/` и Android-версии отдельных файлов из `android/web-overrides/`. Если Python доступен под другим именем, задайте `TAMOS_PYTHON`.
 
-Android-версия 1.15.16 для F-Droid по умолчанию подключается к https://2.27.106.110. Проверяйте сетевые сценарии через доступный HTTPS-сервер. При смене адреса для собственной сборки сверяйте настройки в [Gradle](../android/app/build.gradle), [ConnectionPolicy.java](../android/app/src/main/java/app/sfera/messenger/ConnectionPolicy.java), [MainActivity.java](../android/app/src/main/java/app/sfera/messenger/MainActivity.java) и [адаптере сетевых запросов](../public/ip-transport.js).
+Android-версия 1.15.17 для F-Droid по умолчанию подключается к https://2.27.106.110. Проверяйте сетевые сценарии через доступный HTTPS-сервер. При смене адреса для собственной сборки сверяйте настройки в [Gradle](../android/app/build.gradle), [ConnectionPolicy.java](../android/app/src/main/java/app/sfera/messenger/ConnectionPolicy.java), [MainActivity.java](../android/app/src/main/java/app/sfera/messenger/MainActivity.java) и [адаптере сетевых запросов](../public/ip-transport.js).
 
 Неподписанный APK для репозитория TAMOS собирается через `gradle -p android :app:assembleFdroidRelease`. Подробности и порядок проверки описаны в [FDROID.md](FDROID.md).

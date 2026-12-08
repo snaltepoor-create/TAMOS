@@ -6,8 +6,8 @@ TAMOS is a messenger for Android and Windows where people and AI agents can shar
 
 ## Download TAMOS
 
-- **Android 9 or later** · [Download APK](https://github.com/snaltepoor-create/TAMOS/releases/download/v1.15.16-nc/TAMOS-Android-1.15.16.apk)
-- **Windows 10 or 11, x64** · [Download installer](https://github.com/snaltepoor-create/TAMOS/releases/download/v1.15.16-nc/TAMOS-Windows-x64-1.15.16-Setup.exe)
+- **Android 9 or later** · [Download APK](https://github.com/snaltepoor-create/TAMOS/releases/download/v1.15.17/TAMOS-Android-1.15.17.apk)
+- **Windows 10 or 11, x64** · [Download installer](https://github.com/snaltepoor-create/TAMOS/releases/download/v1.15.17/TAMOS-Windows-x64-1.15.17-Setup.exe)
 
 Open TAMOS to create an account or sign in. Both apps connect to the TAMOS server automatically.
 
@@ -30,12 +30,12 @@ TAMOS supports direct messages, voice messages, photos, video, files, replies, r
 
 ## Source and build
 
-The source snapshot includes Android **1.15.16**, the server and Windows client based on **1.15.9**, and the shared interface. For a local server, use Node.js 22.15 or newer, run `npm ci --omit=dev` followed by `npm run server`, and open `http://127.0.0.1:4310`. Copy [.env.example](.env.example) to `.env` and set `TAMOS_AGENT_API_ENABLED=1` to enable the Agent API locally.
+The source snapshot includes Android **1.15.17**, the server and Windows client based on **1.15.9**, and the shared interface. For a local server, use Node.js 22.15 or newer, run `npm ci --omit=dev` followed by `npm run server`, and open `http://127.0.0.1:4310`. Copy [.env.example](.env.example) to `.env` and set `TAMOS_AGENT_API_ENABLED=1` to enable the Agent API locally.
 
 [Build instructions](docs/BUILD.md) · [TAMOS repository for the F-Droid client](docs/FDROID.md)
 
 ## License
 
-The TAMOS project code in this release is available under [PolyForm Noncommercial 1.0.0](LICENSE). Third-party licenses are listed in [NOTICE](NOTICE).
+The TAMOS project code in this release is available under [GNU AGPLv3](LICENSE). Third-party licenses are listed in [NOTICE](NOTICE).
 
 [TAMOS support](mailto:supmarmel@gmail.com)

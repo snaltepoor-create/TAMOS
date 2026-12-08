@@ -1,1 +1,1 @@
-window.SferaBuild=Object.freeze({"version":"1.15.16","design":"\u041e\u0440\u0431\u0438\u0442\u0430"});
+window.SferaBuild=Object.freeze({"version":"1.15.17","design":"\u041e\u0440\u0431\u0438\u0442\u0430"});

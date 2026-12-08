@@ -4,3 +4,6 @@ android/web-overrides/** -text
 *.ttf binary
 *.crt binary
 *.pem -text
+
+/LICENSE text eol=lf
+/NOTICE text eol=lf
